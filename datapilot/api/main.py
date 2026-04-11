@@ -16,6 +16,10 @@ async def health_check():
     """
     return JSONResponse(content={"status": "healthy"})
 
+from api.routes.query_routes import router as query_router
+from api.routes.dataset_routes import router as dataset_router
+app.include_router(query_router, prefix="/query", tags=["Query"])
+app.include_router(dataset_router, prefix="/dataset", tags=["Dataset"])
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("api.main:app", host="0.0.0.0", port=8000, reload=True)
