@@ -12,7 +12,9 @@ from agents.definitions.privacy_guard_agent import get_privacy_guard_agent
 from agents.definitions.narrator_agent import get_narrator_agent
 from foundation.semantic_layer.context import get_semantic_context
 
-def create_financial_crew(user_query: str) -> Crew:
+from config.settings import settings
+
+def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
     """
     Constructs the Hierarchical Master-Slave Workflow to process financial data orchestrating the niched agents.
     """
@@ -71,8 +73,14 @@ def create_financial_crew(user_query: str) -> Crew:
             "Available Pre-calculated Formulas:\n" + "\n".join(metric_list)
         )
     
+    # Append the historical block securely if strings passed
+    chat_block = ""
+    if history_context:
+        chat_block = f"### RECENT CONVERSATION HISTORY:\n{history_context}\n\nNote: Rely on the above history to resolve pronouns like 'that', 'it', or 'previous' implicitly mapping past context arrays!\n\n"
+    
     master_task = Task(
         description=f"Address the user's analytical query: '{user_query}'.\n\n"
+                    f"{chat_block}"
                     f"### ACTIVE DATASET SCHEMA CONTEXT:\n{schema_summary}\n\n"
                     f"You MUST delegate tasks to your specialized team to classify the intent, extract logical schema columns, "
                     f"generate optimal SQL utilizing the Exact Schema matching bounds above, execute the SQL queries via tools, analyze the data visually (change, comparison, breakdown), "
@@ -81,10 +89,20 @@ def create_financial_crew(user_query: str) -> Crew:
         agent=None
     )
 
+    embedder_config = {
+        "provider": "ollama",
+        "config": {
+            "model": settings.OLLAMA_EMBEDDING_MODEL,
+            "base_url": settings.OLLAMA_API_BASE
+        }
+    }
+
     return Crew(
         agents=agents,
         tasks=[master_task],
         process=Process.hierarchical,
         manager_llm=manager_llm,
+        memory=True,
+        embedder=embedder_config,
         verbose=True
     )

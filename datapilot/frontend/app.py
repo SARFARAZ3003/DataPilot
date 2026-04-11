@@ -51,6 +51,17 @@ with st.sidebar:
 # ---------------------------------------------------------
 # Chat Interface
 # ---------------------------------------------------------
+
+col1, col2 = st.columns([0.8, 0.2])
+with col1:
+    pass # spacer
+with col2:
+    if st.button("🗑️ Clear Chat"):
+        st.session_state["messages"] = [
+            {"role": "assistant", "content": "Welcome to DataPilot! Please connect a datastore via the sidebar, then ask me anything."}
+        ]
+        st.rerun()
+
 if "messages" not in st.session_state:
     st.session_state["messages"] = [
         {"role": "assistant", "content": "Welcome to DataPilot! Please connect a datastore via the sidebar, then ask me anything."}
@@ -70,7 +81,13 @@ if user_query:
     
     with st.spinner("Processing... Delegating your analytical question to the CrewAI specialized agents. This may take up to a minute..."):
         try:
-            payload = {"query": user_query}
+            # Send history, skip the first system welcome message natively to conserve context window
+            history_payload = st.session_state.messages[1:-1]
+            
+            payload = {
+                "query": user_query,
+                "history": history_payload
+            }
             res = requests.post("http://127.0.0.1:8000/query/", json=payload, timeout=300)
             
             if res.status_code == 200:

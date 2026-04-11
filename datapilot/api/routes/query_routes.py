@@ -12,8 +12,15 @@ async def submit_query(request: QueryRequest):
     Kicks off the Multi-Agent CrewAI pipeline based on the user's natural language question.
     """
     try:
-        # Create and initialize the crew structure synchronously
-        crew = create_financial_crew(request.query)
+        # Evaluate historical loops into string blocks natively to prepend
+        history_context = ""
+        if request.history:
+            lines = []
+            for msg in request.history[-6:]:  # Keep last 6 interactions to prevent context window bloat
+                lines.append(f"{msg['role'].capitalize()}: {msg['content']}")
+            history_context = "\n".join(lines)
+            
+        crew = create_financial_crew(request.query, history_context)
         
         # CrewAI execution is blocking.
         result = crew.kickoff()
