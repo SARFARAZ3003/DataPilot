@@ -2,17 +2,21 @@ from crewai.tools import tool
 import json
 from foundation.connectors.connector_factory import get_current_connector
 
-@tool("SQL Executor Tool")
+@tool("Database Executor Tool")
 def sql_executor_tool(query: str) -> str:
     """
-    Executes a SELECT SQL query against the connected dataset natively parsing syntax against DuckDB boundaries.
-    Only execute read-only queries!
+    Executes a query against the connected dataset natively.
+    IMPORTANT: The argument MUST be exactly named 'query'.
+    If the active dataset is SQL/CSV, pass a valid SELECT SQL string.
+    If the active dataset is MongoDB/NoSQL, pass a valid serialized JSON string representing the aggregation pipeline. 
+    Example: {"collection": "sales", "pipeline": [{"$group": {"_id": None, "total": {"$sum": "$revenue"}}}]}
+    CRITICAL RESTRICTION FOR MONGODB: When referencing fields inside $sum, $avg, or $group, you MUST prefix the field name with a dollar sign (e.g. "$revenue"). Failing to do so will result in 0!
     """
     connector = get_current_connector()
     if not connector:
         return json.dumps({
             "status": "error",
-            "message": "No active dataset connected! SQL execution aborted."
+            "message": "No active dataset connected! Query execution aborted."
         })
         
     try:

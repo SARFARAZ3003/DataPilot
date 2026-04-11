@@ -1,4 +1,7 @@
 """FastAPI entry point."""
+import os
+import transformers
+transformers.logging.set_verbosity_error()
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse

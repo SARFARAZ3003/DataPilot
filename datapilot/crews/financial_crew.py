@@ -11,6 +11,7 @@ from agents.definitions.validator_agent import get_validator_agent
 from agents.definitions.privacy_guard_agent import get_privacy_guard_agent
 from agents.definitions.narrator_agent import get_narrator_agent
 from foundation.semantic_layer.context import get_semantic_context
+from crewai.memory.unified_memory import Memory
 
 from config.settings import settings
 
@@ -65,43 +66,62 @@ def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
             
         metric_list = [f"- {m.id} ({m.name}): {m.formula}" for m in profile.metrics]
         
+        from foundation.connectors.connector_factory import get_current_connector
+        active_conn = get_current_connector()
+        
+        all_tables_block = ""
+        if active_conn:
+            try:
+                tables = active_conn.get_tables()
+                all_tables_block = f"All Discovered Datastore Tables/Collections: {', '.join(tables)}\n"
+            except Exception:
+                pass
+                
         schema_summary = (
-            f"Active Connected Dataset Table: '{profile.table_name}'\n"
-            f"Total Rows limits: {profile.row_count}\n"
-            f"Primary Date Column Mapping: {profile.primary_date_column}\n\n"
-            "Columns Available:\n" + "\n".join(col_list) + "\n\n"
-            "Available Pre-calculated Formulas:\n" + "\n".join(metric_list)
+            f"{all_tables_block}"
+            f"Specifically Mapped Default Table Context: '{profile.table_name}'\n"
+            f"Mapped Rows limit: {profile.row_count}\n"
+            f"Primary Date Mapping: {profile.primary_date_column}\n\n"
+            "Default Table Columns:\n" + "\n".join(col_list) + "\n\n"
+            "Pre-calculated Default Metrics:\n" + "\n".join(metric_list)
         )
     
     # Append the historical block securely if strings passed
     chat_block = ""
     if history_context:
         chat_block = f"### RECENT CONVERSATION HISTORY:\n{history_context}\n\nNote: Rely on the above history to resolve pronouns like 'that', 'it', or 'previous' implicitly mapping past context arrays!\n\n"
+        
+    query_instruction = "generate optimal SQL utilizing the Exact Schema matching bounds"
+    if active_conn and active_conn.connector_type == "nosql":
+        query_instruction = "generate optimal MONGODB AGGREGATION PIPELINES (as serialized JSON strings containing 'collection' and 'pipeline' keys) targeting ANY relevant available collection across the database"
     
     master_task = Task(
         description=f"Address the user's analytical query: '{user_query}'.\n\n"
                     f"{chat_block}"
                     f"### ACTIVE DATASET SCHEMA CONTEXT:\n{schema_summary}\n\n"
                     f"You MUST delegate tasks to your specialized team to classify the intent, extract logical schema columns, "
-                    f"generate optimal SQL utilizing the Exact Schema matching bounds above, execute the SQL queries via tools, analyze the data visually (change, comparison, breakdown), "
+                    f"{query_instruction} above, execute the queries via tools, analyze the data visually (change, comparison, breakdown), "
                     f"validate the numerical results structurally, guard for privacy, and write the final narrative report.",
         expected_output="A comprehensive, jargon-free, verified, and safe narrative report answering the user's analytical question based on underlying database schemas.",
         agent=None
     )
 
     embedder_config = {
-        "provider": "sentence-transformer",
+        "provider": "ollama",
         "config": {
-            "model": settings.HF_EMBEDDING_MODEL
+            "model": settings.OLLAMA_EMBEDDING_MODEL,
+            "base_url": settings.OLLAMA_API_BASE
         }
     }
+    
+    # Initialize explicit memory to prevent OpenAI leaks
+    crew_memory = Memory(llm=manager_llm, embedder=embedder_config)
 
     return Crew(
         agents=agents,
         tasks=[master_task],
         process=Process.hierarchical,
         manager_llm=manager_llm,
-        memory=True,
-        embedder=embedder_config,
+        memory=crew_memory,
         verbose=True
     )

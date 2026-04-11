@@ -48,7 +48,7 @@ async def upload_dataset(file: UploadFile = File(...), table_name: str = Form("d
 @router.post("/connect")
 async def connect_database(request: DBConnectionRequest):
     """
-    Receives a direct SQL connection string, executes binding schemas,
+    Receives a direct SQL/NoSQL connection string, executes binding schemas,
     and maps the semantic context globally safely.
     """
     try:
@@ -56,10 +56,9 @@ async def connect_database(request: DBConnectionRequest):
         connector = factory.create_from_database(request.connection_string)
         
         table_name = "default"
-        if hasattr(connector, 'inspector'):
-            tables = connector.inspector.get_table_names()
-            if tables:
-                table_name = tables[0]
+        tables = connector.get_tables()
+        if tables:
+            table_name = tables[0]
                 
         profiler = AutoProfiler()
         profile = profiler.profile(connector, table_name)
@@ -67,7 +66,7 @@ async def connect_database(request: DBConnectionRequest):
         
         return {
             "status": "success",
-            "message": "Database bonded natively.",
+            "message": f"Database bonded natively. Connected to '{table_name}'.",
             "columns": len(profile.columns)
         }
     except Exception as e:

@@ -88,7 +88,7 @@ if user_query:
                 "query": user_query,
                 "history": history_payload
             }
-            res = requests.post("http://127.0.0.1:8000/query/", json=payload, timeout=300)
+            res = requests.post("http://127.0.0.1:8000/query/", json=payload, timeout=None)
             
             if res.status_code == 200:
                 final_answer = res.json().get("result", "No result returned.")
