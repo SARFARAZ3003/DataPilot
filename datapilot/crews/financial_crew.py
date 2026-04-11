@@ -90,10 +90,9 @@ def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
     )
 
     embedder_config = {
-        "provider": "ollama",
+        "provider": "sentence-transformer",
         "config": {
-            "model": settings.OLLAMA_EMBEDDING_MODEL,
-            "base_url": settings.OLLAMA_API_BASE
+            "model": settings.HF_EMBEDDING_MODEL
         }
     }
 

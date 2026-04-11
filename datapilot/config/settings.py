@@ -19,8 +19,7 @@ class Settings(BaseSettings):
     CREATIVE_MODEL: str = "gpt-4o"
     
     # Embedding Configuration
-    OLLAMA_EMBEDDING_MODEL: str = "mxbai-embed-large"
-    OLLAMA_API_BASE: str = "http://localhost:11434"
+    HF_EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     
     # Temperatures
     REASONING_TEMPERATURE: float = 0.0
