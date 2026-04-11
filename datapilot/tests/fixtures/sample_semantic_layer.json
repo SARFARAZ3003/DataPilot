@@ -1,0 +1,16 @@
+{
+  "name": "sales_data",
+  "description": "Historical sales and revenue metrics.",
+  "row_count": 1000,
+  "columns": [
+    {"name": "date", "type": "datetime"},
+    {"name": "region", "type": "string"},
+    {"name": "product", "type": "string"},
+    {"name": "channel", "type": "string"},
+    {"name": "revenue", "type": "float"},
+    {"name": "units", "type": "int"},
+    {"name": "cost", "type": "float"},
+    {"name": "ad_spend", "type": "float"},
+    {"name": "returns", "type": "int"}
+  ]
+}
