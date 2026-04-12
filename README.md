@@ -2,6 +2,7 @@
   <h1>🚀 DataPilot</h1>
   <p><strong>Ask your data anything. Get trustworthy answers instantly.</strong></p>
   <p><em>A multi-agent AI system that turns plain English questions into verified analytics — no SQL skills required.</em></p>
+  <p><a href="https://natwest-demo.vercel.app/"><strong>🌐 Live Demo</strong></a></p>
 </div>
 
 ---
@@ -236,7 +237,6 @@ Open `http://localhost:5173` — the frontend talks to the API at `http://localh
 
 - **Read-only:** DataPilot will never run INSERT, UPDATE, or DELETE on your database. It only reads data.
 - **Deep mode takes time:** Because 10 agents collaborate and cross-check each other, complex queries take 30-60 seconds. This is by design — accuracy over speed.
-- **Requires OpenAI API key:** The AI agents currently depend on OpenAI's GPT-4o models. Local/open-source LLM support is on the roadmap.
 
 ---
 
