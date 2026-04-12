@@ -67,7 +67,7 @@ export interface ChatMessage {
   // Assistant-only fields
   narrative?: string;
   chartData?: ChartDataPoint[];
-  chartType?: 'bar' | 'line' | 'area';
+  chartType?: 'bar' | 'line' | 'area' | 'pie' | 'donut' | string;
   tableData?: TableData;
   source?: SourceInfo;
 }

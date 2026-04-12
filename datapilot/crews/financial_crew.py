@@ -72,15 +72,16 @@ def _build_context_and_chart_rule(derived_metrics: list):
 
     chart_rule = (
         "CRUCIAL RULE FOR OUTPUT:\n"
-        "If the user query explicitly demands a chart, graph, or plot (e.g. 'plot the revenue', 'bar chart of sales'), "
+        "If the user query explicitly demands a chart, graph, or plot (e.g. 'plot the revenue', 'bar chart of sales', 'pie chart of categories'), "
         "you MUST wrap your FINAL ANSWER strictly in JSON format as follows exactly:\n"
         "```json\n"
         "{\n"
         '  "narrative": "your markdown narrative string naturally describing the data here",\n'
-        '  "chartType": "bar", // or "line", "area"\n'
+        '  "chartType": "bar",\n'
         '  "chartData": [{"name": "Jan", "value": 100}, {"name": "Feb", "value": 200}]\n'
         "}\n"
         "```\n"
+        'Valid chartType values: "bar", "line", "area", "pie", "donut"\n'
         "If NO chart/graph is requested, just output normal textual markdown as your final answer."
     )
 

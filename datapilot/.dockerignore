@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+__pycache__/
+*.pyc
+
+# Environment files (secrets)
+.env
+
+# Test / CI artifacts
+.pytest_cache/
+tests/
+test_*.py
+htmlcov/
+.coverage
+
+# IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Lock files (not needed in container — requirements.txt is pinned)
+uv.lock
+
+# Misc
+.DS_Store
+scripts/
+test_lancedb_storage/
