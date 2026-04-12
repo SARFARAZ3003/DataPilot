@@ -1,41 +1,31 @@
-# ---- Stage 1: Build dependencies ----
-FROM python:3.11-slim AS builder
-
-WORKDIR /app
-
-# Install system deps needed for building (psycopg2, numpy, scipy, etc.)
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends gcc libpq-dev && \
-    rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
-
-# ---- Stage 2: Runtime ----
 FROM python:3.11-slim
 
 WORKDIR /app
 
-# Only the runtime C libs needed by psycopg2
+# Install system dependencies required for data processing packages
+# We use a single-stage build because multi-stage COPY with heavy ML 
+# packages (numpy, scipy, sentence-transformers, torch) causes massive
+# layer exports that hang Render/Heroku builds.
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends libpq5 && \
+    apt-get install -y --no-install-recommends gcc libpq-dev libpq5 && \
     rm -rf /var/lib/apt/lists/*
 
-# Copy installed packages from builder
-COPY --from=builder /install /usr/local
+COPY requirements.txt .
 
-# Copy application code
+# Install Python packages; no-cache-dir keeps image size down
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
 COPY . .
 
-# Don't buffer Python output (important for Docker logs)
+# Unbuffered output for real-time logging
 ENV PYTHONUNBUFFERED=1
 
-# Expose the API port
 EXPOSE 8000
 
-# Health check
+# Health check to ensure service is up
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
 
-# Run with uvicorn — workers=1 keeps it simple, scale via container replicas
+# Start the web server
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
