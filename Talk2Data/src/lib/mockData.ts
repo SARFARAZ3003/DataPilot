@@ -30,13 +30,9 @@ export const defaultMetrics: DerivedMetric[] = [
 
 // ===== Default Data Source State =====
 export const defaultDataSource: DataSource = {
-  type: 'mongodb',
-  mongodb: {
+  type: 'csv',
+  database: {
     uri: '',
-    status: 'disconnected',
-  },
-  duckdb: {
-    mode: 'local',
     status: 'disconnected',
   },
   csv: {
@@ -110,8 +106,8 @@ WHERE order_date >= CURRENT_DATE - INTERVAL '8 weeks'
 GROUP BY DATE_TRUNC('week', order_date)
 ORDER BY week ASC;`,
       queryType: 'SQL',
-      dataSource: 'duckdb',
-      sourceName: 'sales_transactions (DuckDB Local)',
+      dataSource: 'database',
+      sourceName: 'sales_transactions',
       executionTime: 47,
     },
   },
@@ -163,8 +159,8 @@ ORDER BY week ASC;`,
   { $sort: { total_revenue: -1 } }
 ])`,
       queryType: 'NoSQL',
-      dataSource: 'mongodb',
-      sourceName: 'analytics_db.products (MongoDB)',
+      dataSource: 'database',
+      sourceName: 'analytics_db.products',
       executionTime: 128,
     },
   },
@@ -213,8 +209,8 @@ FROM weekly_metrics_summary
 WHERE week = CURRENT_DATE - INTERVAL '0 weeks'
 ORDER BY metric_name;`,
       queryType: 'SQL',
-      dataSource: 'duckdb',
-      sourceName: 'weekly_metrics_summary (DuckDB)',
+      dataSource: 'database',
+      sourceName: 'weekly_metrics_summary',
       executionTime: 32,
     },
   },
@@ -234,8 +230,8 @@ ORDER BY metric_name;`,
     source: {
       query: `db.products.aggregate([ { $group: { _id: "$product_name", revenue: { $sum: "$revenue" }, profit: { $sum: "$profit" } } }, { $sort: { revenue: -1 } }, { $limit: 4 } ])`,
       queryType: 'Aggregation',
-      dataSource: 'mongodb',
-      sourceName: 'analytics_db.products (MongoDB)',
+      dataSource: 'database',
+      sourceName: 'analytics_db.products',
       executionTime: 95,
     },
   },

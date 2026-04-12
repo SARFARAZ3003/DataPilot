@@ -1,18 +1,19 @@
 import { motion } from 'framer-motion';
-import { Moon, Sun, Database, Sparkles } from 'lucide-react';
+import { Moon, Sun, Database, Sparkles, MessageSquarePlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Theme } from '@/lib/types';
 
 interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
+  onNewChat: () => void;
   sidebarOpen: boolean;
   rightPanelOpen: boolean;
   onToggleSidebar: () => void;
   onToggleRightPanel: () => void;
 }
 
-export function Header({ theme, onToggleTheme }: HeaderProps) {
+export function Header({ theme, onToggleTheme, onNewChat }: HeaderProps) {
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -49,6 +50,16 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
 
       {/* Actions */}
       <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={onNewChat}
+          className="h-8 gap-1.5 rounded-lg text-xs hover:bg-muted/80 transition-colors text-muted-foreground hover:text-foreground"
+        >
+          <MessageSquarePlus className="w-4 h-4" />
+          <span className="hidden sm:inline">New Chat</span>
+        </Button>
+        <div className="w-px h-5 bg-border/50" />
         <Button
           variant="ghost"
           size="icon"

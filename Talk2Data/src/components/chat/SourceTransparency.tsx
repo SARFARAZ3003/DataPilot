@@ -12,8 +12,7 @@ export function SourceTransparency({ source }: SourceTransparencyProps) {
   const [expanded, setExpanded] = useState(false);
 
   const sourceIcons: Record<string, string> = {
-    mongodb: '🍃',
-    duckdb: '🦆',
+    database: '🗄️',
     csv: '📄',
   };
 

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { motion } from 'framer-motion';
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
@@ -41,15 +43,12 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div className="flex-1 min-w-0 space-y-3">
         {/* Narrative */}
         {message.narrative && (
-          <div className="p-4 rounded-2xl rounded-tl-md bg-card border border-border/50 shadow-soft">
-            <p className="text-sm leading-relaxed text-foreground whitespace-pre-line"
-               dangerouslySetInnerHTML={{
-                 __html: message.narrative
-                   .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                   .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                   .replace(/\n/g, '<br/>')
-               }}
-            />
+          <div className="p-4 rounded-2xl rounded-tl-md bg-card border border-border/50 shadow-soft prose prose-sm prose-invert max-w-none">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+            >
+              {message.narrative}
+            </ReactMarkdown>
           </div>
         )}
 

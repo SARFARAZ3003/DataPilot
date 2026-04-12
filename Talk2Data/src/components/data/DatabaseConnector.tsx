@@ -4,14 +4,14 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link2, Unlink, Loader2, ShieldCheck, AlertCircle } from 'lucide-react';
-import type { MongoDBConnection } from '@/lib/types';
+import type { DatabaseConnection } from '@/lib/types';
 
-interface MongoDBConnectorProps {
-  connection: MongoDBConnection;
-  onChange: (conn: MongoDBConnection) => void;
+interface DatabaseConnectorProps {
+  connection: DatabaseConnection;
+  onChange: (conn: DatabaseConnection) => void;
 }
 
-export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps) {
+export function DatabaseConnector({ connection, onChange }: DatabaseConnectorProps) {
   const [uri, setUri] = useState(connection.uri);
 
   const handleConnect = () => {
@@ -21,7 +21,7 @@ export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps
         const response = await fetch('http://127.0.0.1:8000/dataset/connect', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ connector_type: 'mongodb', connection_string: uri })
+          body: JSON.stringify({ connector_type: 'auto', connection_string: uri })
         });
         const data = await response.json();
         
@@ -30,18 +30,18 @@ export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps
         onChange({
           uri,
           status: 'connected',
-          database: uri.split('/').pop()?.split('?')[0] || 'analytics_db',
-          collections: [data.details?.table || 'default_collection']
+          database: uri.split('/').pop()?.split('?')[0] || 'database',
+          tables: [data.details?.table || 'default_table']
         });
       } catch (err) {
-        onChange({ uri, status: 'error', database: undefined, collections: undefined });
+        onChange({ uri, status: 'error', database: undefined, tables: undefined });
       }
     };
     connectDB();
   };
 
   const handleDisconnect = () => {
-    onChange({ uri: '', status: 'disconnected', database: undefined, collections: undefined });
+    onChange({ uri: '', status: 'disconnected', database: undefined, tables: undefined });
     setUri('');
   };
 
@@ -72,12 +72,15 @@ export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps
       <div className="space-y-1.5">
         <label className="text-xs font-medium text-muted-foreground">Connection URI</label>
         <Input
-          placeholder="mongodb+srv://user:pass@cluster..."
+          placeholder="postgresql://user:pass@host/db, mongodb+srv://..."
           value={uri}
           onChange={(e) => setUri(e.target.value)}
           disabled={connection.status === 'connected'}
           className="text-xs h-9 bg-muted/20 border-border/50 focus:border-primary/50 font-mono"
         />
+        <p className="text-[10px] text-muted-foreground">
+          Supports PostgreSQL, MySQL, MongoDB, SQLite, and more
+        </p>
       </div>
 
       {/* Connect / Disconnect */}
@@ -107,8 +110,8 @@ export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps
         </Button>
       )}
 
-      {/* Connected State - Show Collections */}
-      {connection.status === 'connected' && connection.collections && (
+      {/* Connected State - Show Tables */}
+      {connection.status === 'connected' && connection.tables && (
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -120,9 +123,9 @@ export function MongoDBConnector({ connection, onChange }: MongoDBConnectorProps
             <span>Database: <strong className="text-foreground">{connection.database}</strong></span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {connection.collections.map((col) => (
-              <Badge key={col} variant="outline" className="text-[10px] h-5 font-mono">
-                {col}
+            {connection.tables.map((table) => (
+              <Badge key={table} variant="outline" className="text-[10px] h-5 font-mono">
+                {table}
               </Badge>
             ))}
           </div>

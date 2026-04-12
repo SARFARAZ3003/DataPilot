@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Send, Sparkles } from 'lucide-react';
+import { Send, Sparkles, Zap, Brain } from 'lucide-react';
 import { ChatMessage } from './ChatMessage';
 import { InsightTemplates } from './InsightTemplates';
-import type { ChatMessage as ChatMessageType, DerivedMetric } from '@/lib/types';
+import type { ChatMessage as ChatMessageType, DerivedMetric, QueryMode } from '@/lib/types';
 
 interface ChatInterfaceProps {
   messages: ChatMessageType[];
@@ -17,6 +17,7 @@ interface ChatInterfaceProps {
 export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInterfaceProps) {
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [mode, setMode] = useState<QueryMode>('normal');
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -42,6 +43,7 @@ export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInter
             query: userMessage,
             history: historyPayload.slice(-6),
             thread_id: localStorage.getItem('talk2data-thread') || 'default',
+            mode: mode,
             derived_metrics: metrics.filter(m => m.isValid).map(m => ({
               id: m.id,
               name: m.name,
@@ -60,6 +62,8 @@ export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInter
           content: '',
           timestamp: new Date(),
           narrative: data.result,
+          chartType: data.chartType,
+          chartData: data.chartData
         }]);
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Unknown error occurred';
@@ -167,7 +171,7 @@ export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInter
                     />
                   ))}
                 </div>
-                <span className="text-xs text-muted-foreground">Analyzing your data...</span>
+                <span className="text-xs text-muted-foreground">{mode === 'extended' ? 'Deep analysis in progress (60s+)...' : 'Synthesizing fast response...'}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -184,6 +188,15 @@ export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInter
 
           {/* Input Bar */}
           <div className="relative flex items-end gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => setMode(m => m === 'normal' ? 'extended' : 'normal')}
+              className={`w-9 h-9 rounded-xl shrink-0 transition-colors ${mode === 'extended' ? 'bg-primary/20 border-primary/50 text-primary' : 'bg-muted/30 border-border/50 text-muted-foreground hover:text-foreground'}`}
+              title={mode === 'normal' ? "Normal Mode (Fast <15s)" : "Extended Mode (Deep Analysis >60s)"}
+            >
+              {mode === 'normal' ? <Zap className="w-4 h-4 text-amber-accent" /> : <Brain className="w-4 h-4" />}
+            </Button>
             <div className="flex-1 relative">
               <Textarea
                 ref={textareaRef}

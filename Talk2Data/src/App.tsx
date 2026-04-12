@@ -25,8 +25,9 @@ function App() {
   const [messages, setMessages] = useState<ChatMessage[]>([{
     id: `msg-welcome`,
     type: 'assistant',
-    content: "Welcome to **Seamless Talk-to-Data**! I'm your AI analytics assistant. Connect a data source from the sidebar and ask me anything about your data.",
-    timestamp: new Date()
+    content: '',
+    timestamp: new Date(),
+    narrative: "Welcome to **Seamless Talk-to-Data**! I'm your AI analytics assistant. Connect a data source from the sidebar and ask me anything about your data."
   }]);
 
   // Apply theme
@@ -44,6 +45,18 @@ function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
+  const handleNewChat = () => {
+    const newThreadId = `thread-${Date.now()}`;
+    localStorage.setItem('talk2data-thread', newThreadId);
+    setMessages([{
+      id: `msg-welcome-${Date.now()}`,
+      type: 'assistant',
+      content: '',
+      timestamp: new Date(),
+      narrative: "Welcome to **Seamless Talk-to-Data**! I'm your AI analytics assistant. Connect a data source from the sidebar and ask me anything about your data."
+    }]);
+  };
+
   return (
     <TooltipProvider>
       <div className="h-screen w-screen flex flex-col overflow-hidden bg-background">
@@ -51,6 +64,7 @@ function App() {
         <Header
           theme={theme}
           onToggleTheme={toggleTheme}
+          onNewChat={handleNewChat}
           sidebarOpen={sidebarOpen}
           rightPanelOpen={rightPanelOpen}
           onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}

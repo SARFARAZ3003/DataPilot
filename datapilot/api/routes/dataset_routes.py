@@ -39,8 +39,11 @@ async def upload_dataset(file: UploadFile = File(...), table_name: str = Form("d
             "status": "success",
             "message": "Dataset uploaded, linked and profiled successfully.",
             "profile_quality": profile.data_quality_score,
-            "columns_detected": len(profile.columns),
-            "metrics_detected": len(profile.metrics)
+            "details": {
+                "columns": [col.name for col in profile.columns],
+                "rows": profile.row_count,
+                "metrics": len(profile.metrics)
+            }
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

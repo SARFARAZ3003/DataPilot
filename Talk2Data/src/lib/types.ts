@@ -1,17 +1,10 @@
 // ===== Data Source Types =====
-export type DataSourceType = 'mongodb' | 'duckdb' | 'csv';
+export type DataSourceType = 'database' | 'csv';
 
-export interface MongoDBConnection {
+export interface DatabaseConnection {
   uri: string;
   status: 'disconnected' | 'connecting' | 'connected' | 'error';
   database?: string;
-  collections?: string[];
-}
-
-export interface DuckDBConnection {
-  mode: 'local' | 'wasm';
-  status: 'disconnected' | 'connecting' | 'connected' | 'error';
-  filePath?: string;
   tables?: string[];
 }
 
@@ -27,8 +20,7 @@ export interface CSVUpload {
 
 export interface DataSource {
   type: DataSourceType;
-  mongodb: MongoDBConnection;
-  duckdb: DuckDBConnection;
+  database: DatabaseConnection;
   csv: CSVUpload;
 }
 
@@ -81,4 +73,7 @@ export interface ChatMessage {
 }
 
 // ===== Theme =====
-export type Theme = 'light' | 'dark';
+export type ChartType = 'line' | 'bar' | 'area';
+export type MetricRole = 'measure' | 'dimension' | 'datetime';
+export type Theme = 'dark' | 'light';
+export type QueryMode = 'normal' | 'extended';
