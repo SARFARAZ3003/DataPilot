@@ -36,4 +36,6 @@ app.include_router(query_router, prefix="/query", tags=["Query"])
 app.include_router(dataset_router, prefix="/dataset", tags=["Dataset"])
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("api.main:app", host="0.0.0.0", port=8000, reload=True)
+    # Use the environment variable PORT if it exists, otherwise default to 10000
+    port = int(os.environ.get("PORT", 10000))
+    uvicorn.run("api.main:app", host="0.0.0.0", port=port, reload=True)
