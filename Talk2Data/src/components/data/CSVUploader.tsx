@@ -10,6 +10,7 @@ interface CSVUploaderProps {
   onChange: (csv: CSVUpload) => void;
 }
 
+
 export function CSVUploader({ upload, onChange }: CSVUploaderProps) {
   const [dragOver, setDragOver] = useState(false);
 
@@ -90,9 +91,8 @@ export function CSVUploader({ upload, onChange }: CSVUploaderProps) {
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
           onDrop={handleDrop}
-          className={`drop-zone flex flex-col items-center justify-center gap-2 p-6 rounded-xl cursor-pointer transition-all ${
-            dragOver ? 'drag-over' : ''
-          }`}
+          className={`drop-zone flex flex-col items-center justify-center gap-2 p-6 rounded-xl cursor-pointer transition-all ${dragOver ? 'drag-over' : ''
+            }`}
         >
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <Upload className="w-5 h-5 text-primary" />
