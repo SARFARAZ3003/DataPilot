@@ -11,22 +11,7 @@ export const availableColumns = [
 ];
 
 // ===== Default Metrics =====
-export const defaultMetrics: DerivedMetric[] = [
-  {
-    id: 'metric-1',
-    name: 'Profit Margin',
-    formula: '(revenue - cost) / revenue',
-    columns: ['revenue', 'cost'],
-    isValid: true,
-  },
-  {
-    id: 'metric-2',
-    name: 'Avg Order Value',
-    formula: 'revenue / quantity',
-    columns: ['revenue', 'quantity'],
-    isValid: true,
-  },
-];
+export const defaultMetrics: DerivedMetric[] = [];
 
 // ===== Default Data Source State =====
 export const defaultDataSource: DataSource = {

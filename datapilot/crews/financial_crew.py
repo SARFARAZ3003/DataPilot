@@ -73,7 +73,7 @@ def _build_context_and_chart_rule(derived_metrics: list):
     chart_rule = (
         "CRUCIAL RULE FOR OUTPUT:\n"
         "If the user query explicitly demands a chart, graph, or plot (e.g. 'plot the revenue', 'bar chart of sales', 'pie chart of categories'), "
-        "you MUST wrap your FINAL ANSWER strictly in JSON format as follows exactly:\n"
+        "you MUST wrap your FINAL ANSWER strictly in ONE SINGLE JSON OBJECT formatted as follows exactly (Do NOT output an array!):\n"
         "```json\n"
         "{\n"
         '  "narrative": "your markdown narrative string naturally describing the data here",\n'

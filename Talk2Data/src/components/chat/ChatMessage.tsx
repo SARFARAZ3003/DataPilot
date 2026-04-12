@@ -180,7 +180,13 @@ export function ChatMessage({ message }: ChatMessageProps) {
 const CHART_COLORS = ['#7c3aed', '#06b6d4', '#f59e0b', '#10b981', '#ef4444', '#ec4899', '#8b5cf6', '#14b8a6'];
 
 function renderChart(message: ChatMessageType) {
-  const data = message.chartData || [];
+  const rawData = message.chartData || [];
+  // Ensure values are numbers to prevent PieChart percentage calculation NaN issues
+  const data = rawData.map(d => ({
+    ...d,
+    value: Number(d.value) || 0,
+    value2: d.value2 !== undefined ? Number(d.value2) : undefined
+  }));
   const hasSecondValue = data.some((d) => d.value2 !== undefined);
 
   const gradientId = `gradient-${message.id}`;
@@ -210,24 +216,14 @@ function renderChart(message: ChatMessageType) {
     case 'linechart':
       return (
         <LineChart {...commonProps}>
-          <defs>
-            <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#7c3aed" />
-              <stop offset="100%" stopColor="#06b6d4" />
-            </linearGradient>
-            <linearGradient id={gradient2Id} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#f59e0b" />
-              <stop offset="100%" stopColor="#10b981" />
-            </linearGradient>
-          </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(128,128,128,0.1)" />
           <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#999' }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 11, fill: '#999' }} axisLine={false} tickLine={false} />
           <Tooltip {...customTooltipStyle} />
           {hasSecondValue && <Legend wrapperStyle={{ fontSize: '11px' }} />}
-          <Line type="monotone" dataKey="value" stroke={`url(#${gradientId})`} strokeWidth={2.5} dot={{ fill: '#7c3aed', r: 3.5 }} activeDot={{ r: 5, fill: '#8b5cf6' }} name={hasSecondValue ? 'Series A' : 'Value'} />
+          <Line type="monotone" dataKey="value" stroke="#7c3aed" strokeWidth={2.5} dot={{ fill: '#7c3aed', r: 3.5 }} activeDot={{ r: 5, fill: '#8b5cf6' }} name={hasSecondValue ? 'Series A' : 'Value'} />
           {hasSecondValue && (
-            <Line type="monotone" dataKey="value2" stroke={`url(#${gradient2Id})`} strokeWidth={2.5} dot={{ fill: '#f59e0b', r: 3.5 }} activeDot={{ r: 5, fill: '#fbbf24' }} name="Series B" />
+            <Line type="monotone" dataKey="value2" stroke="#f59e0b" strokeWidth={2.5} dot={{ fill: '#f59e0b', r: 3.5 }} activeDot={{ r: 5, fill: '#fbbf24' }} name="Series B" />
           )}
         </LineChart>
       );

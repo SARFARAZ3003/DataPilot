@@ -40,19 +40,30 @@ async def submit_query(request: QueryRequest):
         try:
             import json, re
             # Extract out the JSON block cleanly bypassing markdown tags
-            json_match = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', result_text, re.DOTALL)
+            json_match = re.search(r'```(?:json)?\s*(.*?)\s*```', result_text, re.DOTALL)
             if json_match:
                 parsed = json.loads(json_match.group(1))
-                result_text = parsed.get("narrative", result_text)
-                chart_type = parsed.get("chartType")
-                chart_data = parsed.get("chartData")
-            else:
-                # Agent may have returned raw JSON natively without the wrapper blocks
-                if result_text.strip().startswith('{') and result_text.strip().endswith('}'):
-                    parsed = json.loads(result_text)
+                if isinstance(parsed, list) and len(parsed) > 0:
+                    result_text = "\n\n".join([p.get("narrative", str(p)) for p in parsed if isinstance(p, dict)])
+                    chart_type = parsed[0].get("chartType")
+                    chart_data = parsed[0].get("chartData")
+                elif isinstance(parsed, dict):
                     result_text = parsed.get("narrative", result_text)
                     chart_type = parsed.get("chartType")
                     chart_data = parsed.get("chartData")
+            else:
+                # Agent may have returned raw JSON natively without the wrapper blocks
+                text_clean = result_text.strip()
+                if (text_clean.startswith('{') and text_clean.endswith('}')) or (text_clean.startswith('[') and text_clean.endswith(']')):
+                    parsed = json.loads(text_clean)
+                    if isinstance(parsed, list) and len(parsed) > 0:
+                        result_text = "\n\n".join([p.get("narrative", str(p)) for p in parsed if isinstance(p, dict)])
+                        chart_type = parsed[0].get("chartType")
+                        chart_data = parsed[0].get("chartData")
+                    elif isinstance(parsed, dict):
+                        result_text = parsed.get("narrative", result_text)
+                        chart_type = parsed.get("chartType")
+                        chart_data = parsed.get("chartData")
         except Exception as parse_e:
             pass # Fails gracefully dropping into standard Markdown processing boundaries
             
