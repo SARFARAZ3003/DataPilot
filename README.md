@@ -38,6 +38,24 @@ Your data never leaves your servers. DataPilot connects directly to your databas
 
 🔌 **Multi-Database Support** — Connect SQL databases (PostgreSQL), NoSQL stores (MongoDB), or just drag-and-drop CSV/Excel files. The agents auto-adapt their query language to match.
 
+💬 **Multi-Thread Conversations** — Start a new chat anytime to keep different analyses separate. Each thread maintains its own conversation history so agents can resolve follow-up questions like "break that down further" without losing context.
+
+---
+
+## See It In Action
+
+> *"What makes up total sales?"* — DataPilot breaks down revenue by product with percentages and unit counts.
+
+<p align="center">
+  <img src="docs/images/example_breakdown.png" alt="Sales breakdown example" width="700">
+</p>
+
+> *"Product A vs Product B performance"* — Side-by-side comparison with key takeaways auto-generated.
+
+<p align="center">
+  <img src="docs/images/example_comparison.png" alt="Product comparison example" width="700">
+</p>
+
 ---
 
 ## What Makes DataPilot Different
