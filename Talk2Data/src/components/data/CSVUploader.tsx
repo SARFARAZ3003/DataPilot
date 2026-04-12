@@ -16,6 +16,7 @@ export function CSVUploader({ upload, onChange }: CSVUploaderProps) {
 
   const handleFile = useCallback((file: File) => {
     onChange({
+      //file
       file,
       fileName: file.name,
       fileSize: file.size,
