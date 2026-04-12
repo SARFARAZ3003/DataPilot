@@ -24,6 +24,20 @@ Think of it like a real data team: one agent understands your question, another 
 
 Your data never leaves your servers. DataPilot connects directly to your databases (SQL, MongoDB, CSV files) and runs everything locally.
 
+### Key Features
+
+🔀 **Two Execution Modes** — **Fast Mode** uses 2 agents for instant answers (~10s). **Deep Analysis Mode** activates all 10 agents for complex, cross-validated investigations (~30-60s). You pick the right tradeoff for every question.
+
+🤖 **10 Specialized AI Agents** — Not one generic chatbot. A dedicated Router, Schema Resolver, Query Builder, Change Analyst, Comparison Analyst, Breakdown Analyst, Summary Analyst, Validator, Privacy Guard, and Narrator — each with a single, focused responsibility.
+
+📐 **Custom Derived Metrics** — Define your own business formulas once (e.g. *"Adjusted EBITDA = Revenue - COGS - OpEx"*). DataPilot's agents automatically apply them on every query — no need to re-explain your KPIs.
+
+📊 **Dynamic Interactive Charts** — Agents don't just return text. They decide the best chart type (bar, line, pie, area) and return structured data that renders as animated, interactive Recharts widgets on the frontend.
+
+🛡️ **Built-in Privacy Guard** — A dedicated agent scans every response for emails, SSNs, and credit card numbers using regex-based PII detection and redacts them before anything reaches the user.
+
+🔌 **Multi-Database Support** — Connect SQL databases (PostgreSQL), NoSQL stores (MongoDB), or just drag-and-drop CSV/Excel files. The agents auto-adapt their query language to match.
+
 ---
 
 ## What Makes DataPilot Different
