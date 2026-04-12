@@ -21,6 +21,17 @@ async def health_check():
 
 from api.routes.query_routes import router as query_router
 from api.routes.dataset_routes import router as dataset_router
+
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(query_router, prefix="/query", tags=["Query"])
 app.include_router(dataset_router, prefix="/dataset", tags=["Dataset"])
 if __name__ == "__main__":

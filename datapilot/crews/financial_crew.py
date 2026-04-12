@@ -15,7 +15,7 @@ from crewai.memory.unified_memory import Memory
 
 from config.settings import settings
 
-def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
+def create_financial_crew(user_query: str, history_context: str = "", thread_id: str = "default", derived_metrics: list = []) -> Crew:
     """
     Constructs the Hierarchical Master-Slave Workflow to process financial data orchestrating the niched agents.
     """
@@ -77,11 +77,17 @@ def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
             except Exception:
                 pass
                 
+        custom_logic_str = ""
+        if derived_metrics:
+            custom_metrics_list = [f"- {m.get('name', 'Custom')} [{m.get('id', '')}]: {m.get('formula', '')}" for m in derived_metrics]
+            custom_logic_str = "User-Defined Custom derived metrics explicitly requested for analysis (APPLY THESE FORMULAS OVER SCHEMA RESOLUTIONS):\n" + "\n".join(custom_metrics_list) + "\n\n"
+
         schema_summary = (
             f"{all_tables_block}"
             f"Specifically Mapped Default Table Context: '{profile.table_name}'\n"
             f"Mapped Rows limit: {profile.row_count}\n"
             f"Primary Date Mapping: {profile.primary_date_column}\n\n"
+            f"{custom_logic_str}"
             "Default Table Columns:\n" + "\n".join(col_list) + "\n\n"
             "Pre-calculated Default Metrics:\n" + "\n".join(metric_list)
         )
@@ -114,8 +120,11 @@ def create_financial_crew(user_query: str, history_context: str = "") -> Crew:
         }
     }
     
-    # Initialize explicit memory to prevent OpenAI leaks
-    crew_memory = Memory(llm=manager_llm, embedder=embedder_config)
+    # Initialize explicit memory mapped strictly against thread namespaces to isolate storage leakage
+    import os
+    import tempfile
+    storage_path = os.path.join(tempfile.gettempdir(), f"datapilot_memory_{thread_id}")
+    crew_memory = Memory(llm=manager_llm, embedder=embedder_config, storage=storage_path)
 
     return Crew(
         agents=agents,

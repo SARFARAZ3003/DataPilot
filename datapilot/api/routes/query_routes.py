@@ -20,7 +20,7 @@ async def submit_query(request: QueryRequest):
                 lines.append(f"{msg['role'].capitalize()}: {msg['content']}")
             history_context = "\n".join(lines)
             
-        crew = create_financial_crew(request.query, history_context)
+        crew = create_financial_crew(request.query, history_context, request.thread_id, request.derived_metrics)
         
         # CrewAI execution is blocking.
         result = crew.kickoff()
