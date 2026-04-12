@@ -70,7 +70,9 @@ async def connect_database(request: DBConnectionRequest):
         return {
             "status": "success",
             "message": f"Database bonded natively. Connected to '{table_name}'.",
-            "columns": len(profile.columns)
+            "details": {
+                "columns": [col.name for col in profile.columns]
+            }
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

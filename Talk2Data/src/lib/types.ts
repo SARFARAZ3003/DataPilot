@@ -6,6 +6,7 @@ export interface DatabaseConnection {
   status: 'disconnected' | 'connecting' | 'connected' | 'error';
   database?: string;
   tables?: string[];
+  columns?: string[];
 }
 
 export interface CSVUpload {

@@ -103,6 +103,11 @@ function App() {
             onToggle={() => setRightPanelOpen(!rightPanelOpen)}
             metrics={metrics}
             onMetricsChange={setMetrics}
+            availableColumns={
+              dataSource.type === 'csv'
+                ? dataSource.csv.columns || []
+                : dataSource.database.columns || []
+            }
           />
         </div>
       </div>

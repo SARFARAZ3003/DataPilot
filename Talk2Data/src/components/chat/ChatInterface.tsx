@@ -7,6 +7,7 @@ import { Send, Sparkles, Zap, Brain } from 'lucide-react';
 import { ChatMessage } from './ChatMessage';
 import { InsightTemplates } from './InsightTemplates';
 import type { ChatMessage as ChatMessageType, DerivedMetric, QueryMode } from '@/lib/types';
+import { API_BASE_URL } from '@/lib/config';
 
 interface ChatInterfaceProps {
   messages: ChatMessageType[];
@@ -36,7 +37,7 @@ export function ChatInterface({ messages, onMessagesChange, metrics }: ChatInter
       try {
         const historyPayload = currentMessages.map(m => ({ role: m.type, content: m.content || m.narrative || "" }));
         
-        const response = await fetch('http://127.0.0.1:8000/query/', {
+        const response = await fetch(`${API_BASE_URL}/query/`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

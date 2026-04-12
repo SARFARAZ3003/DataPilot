@@ -3,14 +3,14 @@ import { Button } from '@/components/ui/button';
 import { Plus, Calculator, Info } from 'lucide-react';
 import { MetricRow } from './MetricRow';
 import type { DerivedMetric } from '@/lib/types';
-import { availableColumns } from '@/lib/mockData';
 
 interface MetricBuilderProps {
   metrics: DerivedMetric[];
   onMetricsChange: (metrics: DerivedMetric[]) => void;
+  availableColumns: string[];
 }
 
-export function MetricBuilder({ metrics, onMetricsChange }: MetricBuilderProps) {
+export function MetricBuilder({ metrics, onMetricsChange, availableColumns }: MetricBuilderProps) {
   const addMetric = () => {
     const newMetric: DerivedMetric = {
       id: `metric-${Date.now()}`,

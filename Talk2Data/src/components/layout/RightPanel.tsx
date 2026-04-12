@@ -9,9 +9,10 @@ interface RightPanelProps {
   onToggle: () => void;
   metrics: DerivedMetric[];
   onMetricsChange: (metrics: DerivedMetric[]) => void;
+  availableColumns: string[];
 }
 
-export function RightPanel({ open, onToggle, metrics, onMetricsChange }: RightPanelProps) {
+export function RightPanel({ open, onToggle, metrics, onMetricsChange, availableColumns }: RightPanelProps) {
   return (
     <>
       {/* Toggle Button (visible when closed) */}
@@ -63,6 +64,7 @@ export function RightPanel({ open, onToggle, metrics, onMetricsChange }: RightPa
               <MetricBuilder
                 metrics={metrics}
                 onMetricsChange={onMetricsChange}
+                availableColumns={availableColumns}
               />
             </div>
           </motion.aside>

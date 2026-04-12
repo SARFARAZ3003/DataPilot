@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { Upload, FileSpreadsheet, X, CheckCircle2 } from 'lucide-react';
 import type { CSVUpload } from '@/lib/types';
+import { API_BASE_URL } from '@/lib/config';
 
 interface CSVUploaderProps {
   upload: CSVUpload;
@@ -27,7 +28,7 @@ export function CSVUploader({ upload, onChange }: CSVUploaderProps) {
         formData.append('file', file);
         formData.append('table_name', file.name.replace('.csv', '').replace(/[^a-zA-Z0-9]/g, '_'));
 
-        const response = await fetch('http://127.0.0.1:8000/dataset/upload', {
+        const response = await fetch(`${API_BASE_URL}/dataset/upload`, {
           method: 'POST',
           body: formData
         });

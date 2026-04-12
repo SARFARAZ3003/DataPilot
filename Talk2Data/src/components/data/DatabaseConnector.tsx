@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Link2, Unlink, Loader2, ShieldCheck, AlertCircle } from 'lucide-react';
 import type { DatabaseConnection } from '@/lib/types';
+import { API_BASE_URL } from '@/lib/config';
 
 interface DatabaseConnectorProps {
   connection: DatabaseConnection;
@@ -18,7 +19,7 @@ export function DatabaseConnector({ connection, onChange }: DatabaseConnectorPro
     onChange({ ...connection, uri, status: 'connecting' });
     const connectDB = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:8000/dataset/connect', {
+        const response = await fetch(`${API_BASE_URL}/dataset/connect`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ connector_type: 'auto', connection_string: uri })
@@ -31,7 +32,8 @@ export function DatabaseConnector({ connection, onChange }: DatabaseConnectorPro
           uri,
           status: 'connected',
           database: uri.split('/').pop()?.split('?')[0] || 'database',
-          tables: [data.details?.table || 'default_table']
+          tables: [data.details?.table || 'default_table'],
+          columns: data.details?.columns || []
         });
       } catch (err) {
         onChange({ uri, status: 'error', database: undefined, tables: undefined });
