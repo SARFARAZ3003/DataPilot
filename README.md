@@ -1,159 +1,126 @@
-# 🚀 DataPilot - Intelligent Enterprise Analytics Middleware (Talk2Data)
-
-DataPilot is an enterprise-grade, Multi-Agent AI system that empowers non-technical users to query disparate, complex data sources using natural language. It generates rigorously validated analytical insights, safe tabular data, and dynamic visual charts.
-
-[👉 **View Live Production App (Placeholder)**](https://talk2data-production.example.com)
-
----
-
-## 🎯 The Problem Statement
-
-Organizations possess vast amounts of data stored across incompatible silos—relational databases (PostgreSQL, MySQL), document stores (MongoDB), and flat files (CSV, Excel). 
-
-When business stakeholders require insights, they face two critical bottlenecks:
-1. **The Engineering Bottleneck:** Relying on Data Engineering teams to continually build and augment custom dashboards (e.g., Looker, Tableau), which can introduce multi-week deployment lag times.
-2. **The "Black Box" AI Trap:** Utilizing single-prompt LLM solutions (like generic Text-to-SQL wrappers or ChatGPT Data Analysis) that suffer from severe enterprise drawbacks:
-    - **Hallucinations:** Monolithic prompts frequently invent columns or write syntactically invalid queries.
-    - **No Governance:** Unfiltered outputs readily expose Personally Identifiable Information (PII) to unauthorized users.
-    - **Data Duplication & Privacy:** Standard tools force enterprises to upload massive quantities of unencrypted data into external SaaS platforms, violating internal privacy compliance.
-
-## ⚡ The DataPilot Solution (Our Differentiator)
-
-DataPilot solves these problems not by relying on a single monolithic prompt, but by orchestrating a **Specialized System of Collaborative AI Agents**. 
-
-### Key Capabilities
-- **Universal Database Agnostic:** Connect directly to the source. DataPilot securely interfaces with SQL databases, NoSQL stores (generating native MongoDB aggregations), in-memory processors (DuckDB), and static unstructured files (CSV/Excel). Your data never leaves your secure environment.
-- **Derived Metric Builder:** Unlike basic wrappers, DataPilot allows organizations to configure custom business logic (e.g., "Adjusted EBITDA", "Customer Churn formulas"). The agents automatically identify and apply these derived metric frameworks over the raw base schema at runtime.
-- **Hierarchical Governance:** A Master Orchestrator oversees a specialized team of AI agents. Multiple models critique, validate, and construct queries collaboratively, driving hallucination rates down to near zero.
-- **Dynamic Visual Synthesis:** Output is not a static image blob. DataPilot natively returns strictly structured JSON that drives interactive, animated Recharts directly on the React frontend.
+<div align="center">
+  <h1>DataPilot</h1>
+  <p><strong>The Enterprise AI Middleware for Instant, Hallucination-Free Analytics.</strong></p>
+</div>
 
 ---
 
-## 🧠 Workflows & Multi-Agent Architecture
+##  The Problem
 
-DataPilot operates in two distinct execution modes depending on the complexity of the analytical task and the requested latency profile.
+Modern enterprises are drowning in data but starving for insights. 
 
-### Mode 1: Fast Execution (Sequential Workflow)
-Designed for low-latency (< 15s), high-throughput business data retrieval.
-- **Database Query Specialist:** Immediately interprets statistical intent, semantically maps business terminology to raw schema definitions, and efficiently writes/executes the underlying data query.
-- **Analytical Respondent & Privacy Guard:** Intercepts the raw database JSON result payload, masks any exposed PII, and rapidly synthesizes a clean executive markdown summary alongside the optimal frontend charting configuration.
+When business stakeholders need answers, they face two unacceptable bottlenecks:
+1. **The Engineering Bottleneck:** Relying on data teams to build custom dashboards (Tableau, Looker) takes weeks. The business moves too fast for rigid, pre-canned metrics.
+2. **The "Black Box API" Danger:** Desperate for speed, users turn to monolithic LLM wrappers (like pure text-to-SQL GPTs). These hallucinate non-existent columns, fail on complex relational schemas, write catastrophically inefficient SQL, and risk exposing unencrypted PII to third-party endpoints.
 
-### Mode 2: Deep Analysis (Hierarchical Master Orchestrator Workflow)
-Designed for deep operational audits and cross-dimensional reporting. A Master Orchestrator dynamically evaluates the query and delegates tasks to ten highly-specialized niche agents:
+**Data is federated. Schemas are complex. Hallucinations are a non-starter.**
 
-1. **Router Agent:** Classifies the prompt intent and determines the required analytical and visualization trajectory.
-2. **Schema Resolver Agent:** Semantically aligns user terminology terminology against complex enterprise data dictionaries.
-3. **Query Builder Agent:** Constructs highly optimized, dialect-specific execution logic.
-4. **Change Analyst Agent:** Dedicated exclusively to identifying temporal trends, anomalies, and period-over-period deltas.
-5. **Comparison Analyst Agent:** Dedicated to contextual benchmarking and peer-entity comparisons.
-6. **Breakdown Analyst Agent:** Isolates structural dataset distributions and market-share partitions.
-7. **Summary Analyst Agent:** Dedicated to calculating and refining high-level aggregate metrics.
-8. **Validator Agent:** A rigid QA enforcement layer that independently recalculates metrics and verifies SQL constraint logic *prior* to database execution.
-9. **Privacy Guard Agent:** Scans final payload data for sensitive structures (PII/PHI) and enforces redaction protocols.
-10. **Narrator Agent:** Consolidates all sub-agent findings into a cohesive, creative, markdown-compliant executive summary embedded within the structured UI JSON interface.
+## ⚡ The Solution
+
+**DataPilot** isn't another ChatGPT wrapper. It is a **production-grade, multi-agent AI engine** built to solve enterprise analytics at the infrastructure layer.
+
+By orchestrating a team of highly specialized AI agents working collaboratively, DataPilot directly connects to your existing datastores (SQL, NoSQL, CSV), safely translates natural language into verified execution logic, and returns intelligent, structured payloads that render natively as interactive widgets—all while your data remains secure.
+
+###  Key Differentiators (Why We Are Built Differently)
+
+- **Hierarchical Multi-Agent Architecture:** We don't rely on a single, fragile prompt. A Master Orchestrator delegates tasks to specialized, niche agents (Router, Schema Resolver, Validator, Narrator). If the generated SQL is suboptimal, the Validator agent kicks it back internally *before* execution. Zero hallucinations.
+- **Derived Metric Engine:** Stop explaining what "EBITDA" or "MQL" means to an LLM every single time. Our semantic layer logically injects pre-configured, organization-specific business formulas into the agent context at runtime.
+- **Beyond Text (Native Dynamic Visuals):** Instead of dumping a wall of text or static python-generated image blobs, DataPilot's agents synthesize the data into a strict JSON contract (`ChartType`, `DataKeys`). Our React frontend consumes this directly to render beautiful, animated **Recharts** widgets natively.
+- **Enterprise-Grade Governance:** A dedicated Privacy Guard agent intercepts query payloads to sanitize PII and enforce role-based access limits before any data hits the client.
+
+##  Who Is This For?
+* **Product Managers & Founders** who need immediate answers on user behavior without waiting on sprint cycles.
+* **Data & Financial Analysts** diving into complex models across heterogeneous databases who want to bypass boilerplate query writing.
+* **Operations Teams** tracking dynamic, non-standard KPIs that easily break traditional BI tools.
 
 ---
 
-## 🏗 System Architecture Diagram
+##  Internal Architecture
+
+We built a Master-Worker agent architecture leveraging **CrewAI**, powered by a high-performance **FastAPI** backbone and a sleek **React 19** frontend.
 
 ```mermaid
 graph TD
-    %% Define Styles
-    classDef frontend fill:#3b82f6,stroke:#1e3a8a,stroke-width:2px,color:#fff,font-family:sans-serif;
-    classDef backend fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff,font-family:sans-serif;
-    classDef agents fill:#8b5cf6,stroke:#4c1d95,stroke-width:2px,color:#fff,font-family:sans-serif;
-    classDef db fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#fff,font-family:sans-serif;
+    classDef frontend fill:#0f172a,stroke:#3b82f6,stroke-width:2px,color:#fff;
+    classDef backend fill:#022c22,stroke:#10b981,stroke-width:2px,color:#fff;
+    classDef agents fill:#312e81,stroke:#6366f1,stroke-width:2px,color:#fff;
 
-    User([Business User]) -->|Natural Language| UI[Talk2Data React Dashboard]:::frontend
-    UI -->|Async HTTP JSON| API[FastAPI Gateway]:::backend
+    U([Business User]) -->|Natural Language| UI[React / Tailwind Frontend]:::frontend
+    UI -->|Async POST JSON| API[FastAPI Gateway]:::backend
     
     subgraph DataPilot Multi-Agent Engine
-        API --> Orchestrator[Master Orchestrator Agent]:::agents
-        Orchestrator -->|Delegates| Resolver[Schema Resolver & Query Builder]:::agents
-        Orchestrator -->|Delegates| Analytics[Specialized Analytics Agents]:::agents
-        Orchestrator -->|Delegates| Governance[Validator & Privacy Guard]:::agents
-        Orchestrator -->|Delegates| Synthesis[Narrator Agent]:::agents
+        API --> Orchestrator[Master Orchestrator]:::agents
+        Orchestrator --> Resolver[Schema Resolver & Query Builder]:::agents
+        Orchestrator --> SQL[Data Execution & Validator]:::agents
+        Orchestrator --> Narrator[Narrator & Visualizer]:::agents
     end
 
-    Resolver -.-> DB[(Heterogeneous Datastores:\nSQL, NoSQL, CSV)]:::db
-    Analytics --> Engine[Data Processing Execution]:::backend
-    Governance --> Engine
-    Synthesis -->|Constructs JSON Interface| API
-    
-    API -->|Sends ChartData Payload| UI
-    UI --> UI_Render[Renders Recharts + GFM]:::frontend
+    SQL -.-> DB[(Enterprise Datastore:\nSQL, NoSQL, CSV)]
+    Narrator -->|JSON Payload:\nMarkdown + Recharts Config| API
+    API --> UI
 ```
 
----
-
-## ⚙️ Operational Flowchart
-
-```mermaid
-sequenceDiagram
-    participant U as Business User
-    participant F as Frontend (Talk2Data)
-    participant B as Backend (FastAPI Gateway)
-    participant C as CrewAI Orchestrator
-    participant D as Enterprise Datastore
-
-    U->>F: "Calculate MoM Churn breakdown by Enterprise vs SMB."
-    F->>B: POST /query {prompt}
-    B->>C: Trigger Deep Analysis Workflow
-    C->>D: Schema Mappings & Profiling Lookup
-    D-->>C: Returns Semantic Definitions
-    C->>C: Apply Pre-Configured Derived Metrics
-    C->>C: Query Builder drafts Dialect-Specific Query
-    C->>C: Validator checks syntactic & dimensional bounds
-    C->>D: Execute Secure Extraction
-    D-->>C: Raw Tabular Delivery
-    C->>C: PII Scan & Markdown Synthesis
-    C->>C: Analytics designates Chart Type (e.g., Pie vs Line)
-    C-->>B: Return App-structured Dashboard JSON Payload
-    B-->>F: HTTPS API Delivery
-    F->>U: Render Natively Interactive Visual Analytics
-```
+### The Analytical Workflow
+1. **Interpretation:** The user asks, *"Show me MoM Churn breakdown by Enterprise vs SMB."*
+2. **Schema Alignment:** The Schema Agent identifies the correct tables and safely maps the company's specific "Churn" formula from the semantic layer.
+3. **Execution & Validation:** The Query Agent drafts the exact dialect-specific database logic. The Validator Agent dry-runs it to verify structural bounds.
+4. **Synthesis:** The Narrator Agent processes the raw tabular output, generates an executive markdown summary, and selects the ideal visualization schema constraints (e.g., Pie chart vs. Bar chart).
 
 ---
 
-## 🛠 Technology Stack
+##  Tech Stack
 
-**Frontend Presentation Layer (Talk2Data):**
-- **React 19** + **TypeScript**
-- **Vite** + **TailwindCSS 4**
-- **Recharts** (Dynamic Client-Side Graphing)
-- **Framer Motion** (Layout Transitions and Micro-Animations)
-- **React Markdown** + **Remark GFM** (Seamless rich text and structured table rendering)
+DataPilot is built on a modern, typed, and scalable foundation:
 
-**Backend AI Middleware (DataPilot):**
-- **FastAPI** + **Uvicorn** (High-performance Async API Gateway)
-- **CrewAI** (Industrial Multi-Agent Orchestration Framework)
-- **LangChain** + **OpenAI** (LLM Cognitive Engine Routing)
-- **DuckDB** / **Pandas** (In-memory analytical processing & routing engine)
-- **Pydantic** (Strict data typing and payload serialization)
+* **Frontend:** React 19, Vite, TypeScript, TailwindCSS 4, Recharts, Framer Motion, React Markdown + Remark GFM.
+* **Backend:** Python 3.11, FastAPI, Uvicorn, CrewAI (Enterprise Multi-Agent Orchestration), LangChain, Pydantic (Strict Serialization).
+* **Data Processing Layer:** DuckDB (In-memory analytical processing & routing engine), Pandas.
 
 ---
 
-## 🚀 Deployment / Setup Guide
+##  Quickstart & Setup
 
-### 1. Backend Engine (DataPilot)
-We utilize `uv` for lighting fast Python package resolution in isolated environments.
+We designed the developer experience to be completely frictionless. 
+
+### 1. Start the DataPilot Engine (Backend)
+
+*Note: We utilize `uv` for lightning-fast dependency resolution in isolated environments.*
+
 ```bash
+# From the root directory
 cd datapilot
+
 uv venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 uv pip install -e .
-cp .env.example .env       # Required: Update with your OPENAI_API_KEY
+
+cp .env.example .env
+# Edit .env and add your standard OPENAI_API_KEY
 uvicorn api.main:app --reload
 ```
 
-### 2. Frontend Interface (Talk2Data)
+### 2. Start the Client Interface (Frontend)
+
 ```bash
-cd Talk2Data
+# In a new terminal window, from the root directory
+cd frontend
+
 npm install
 npm run dev
 ```
 
-The unified web interface will run at `http://localhost:5173` natively brokering requests to the Multi-Agent API at `http://localhost:8000`.
+The unified web interface will run immediately at `http://localhost:5173`, natively proxying requests to your local Multi-Agent API at `http://localhost:8000`.
 
 ---
-*Architected for the next generation of Enterprise Data Interaction.*
+
+##  Realistic Limitations (No Sugarcoating)
+
+We prioritize reliability and trust over flashy demos. To maintain zero-hallucination execution, we currently enforce:
+- **Read-Only Operations:** DataPilot aggressively rejects any generated `INSERT`, `UPDATE`, or `DELETE` modification commands. 
+- **Validation Latency:** Because deep analysis requires cross-agent peer review and multiple internal LLM critique cycles, complex queries will deliberately take 5-15 seconds to validate and return. We are mitigating this with aggressive local schema caching in our upcoming roadmap.
+
+##  The Vision
+
+Dashboards are dead. The future of enterprise analytics isn't a slightly better drag-and-drop tool; it's an intelligent conversational layer that perfectly understands your business context and natively queries your data where it lives. 
+
+**DataPilot is that layer.** Built with rigor. Built for production.
