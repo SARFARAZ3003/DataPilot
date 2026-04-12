@@ -21,11 +21,12 @@ COPY . .
 # Unbuffered output for real-time logging
 ENV PYTHONUNBUFFERED=1
 
-EXPOSE 8000
+ENV PORT=8000
+EXPOSE $PORT
 
 # Health check to ensure service is up
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+    CMD python -c "import os, urllib.request; port = os.environ.get('PORT', '8000'); urllib.request.urlopen(f'http://localhost:{port}/health')" || exit 1
 
 # Start the web server
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD uvicorn api.main:app --host 0.0.0.0 --port $PORT --workers 1
