@@ -28,8 +28,8 @@ async def submit_query(request: QueryRequest):
             derived_metrics=request.derived_metrics
         )
         
-        # CrewAI execution is blocking.
-        result = crew.kickoff()
+        # CrewAI kickoff blocks, so use the async variant from this async route.
+        result = await crew.kickoff_async()
         
         # Result from kickoff can be a string, or CrewOutput object depending on version.
         result_text = str(result)

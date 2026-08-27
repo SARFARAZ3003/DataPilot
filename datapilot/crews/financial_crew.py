@@ -203,11 +203,11 @@ def create_extended_crew(user_query: str, history_context: str = "", thread_id: 
     )
 
     # Initialize memory only if there's history, otherwise we can start fresh to save time
+    # Local embeddings so memory works regardless of which LLM provider is configured.
     embedder_config = {
-        "provider": "ollama",
+        "provider": "sentence-transformer",
         "config": {
-            "model": settings.OLLAMA_EMBEDDING_MODEL,
-            "base_url": settings.OLLAMA_API_BASE
+            "model_name": settings.MEMORY_EMBEDDING_MODEL
         }
     }
     

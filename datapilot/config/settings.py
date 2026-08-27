@@ -7,8 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Centralized configuration for DataPilot."""
     
-    # Required
-    OPENAI_API_KEY: str
+    # LLM provider keys - set the one matching your chosen models
+    OPENAI_API_KEY: Optional[str] = None
+    GEMINI_API_KEY: Optional[str] = None
     
     # Optional Data Connection
     DATABASE_URL: Optional[str] = None
@@ -19,6 +20,7 @@ class Settings(BaseSettings):
     CREATIVE_MODEL: str = "gpt-4o"
     
     # Embedding Configuration
+    MEMORY_EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     OLLAMA_EMBEDDING_MODEL: str = "mxbai-embed-large"
     OLLAMA_API_BASE: str = "http://localhost:11434"
     
